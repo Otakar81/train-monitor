@@ -19,6 +19,26 @@
 
   <title>Train Monitor — Frosinone ↔ Roma Termini</title>
 
+  <!-- Manifest e tema -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png" type="image/png">
+
+  <!-- Registrazione service worker -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js').then(reg => {
+        reg.addEventListener('updatefound', () => {
+          const newSW = reg.installing;
+          newSW.addEventListener('statechange', () => {
+            if (newSW.state === 'installed' && navigator.serviceWorker.controller) {
+              alert("È disponibile una nuova versione. Ricarica per aggiornare!");
+            }
+          });
+        });
+      });
+    }
+  </script>
+
   <!-- Fonts: preconnect per performance -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
