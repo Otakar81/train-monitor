@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description"
+    content="Monitor treni in tempo reale sulla linea Frosinone – Roma Termini. Partenze, ritardi, binari e fermate aggiornati ogni minuto.">
+  <meta name="theme-color" content="#07091a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Train Monitor">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Train Monitor — Frosinone ↔ Roma Termini">
+  <meta property="og:description" content="Monitor treni in tempo reale sulla linea Frosinone – Roma Termini.">
+  <meta property="og:type" content="website">
+
+  <title>Train Monitor — Frosinone ↔ Roma Termini</title>
+
+  <!-- Fonts: preconnect per performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <div class="app">
+
+    <!-- ================================================
+         HEADER — sticky, glassmorphism
+         ================================================ -->
+    <header class="header" role="banner">
+
+      <!-- Logo + Refresh -->
+      <div class="header-top">
+        <div class="logo">
+          <img src="icon-512.png" class="logo-icon" alt="Train Monitor logo" width="32" height="32">
+          <span class="logo-divider" aria-hidden="true"></span>
+          <span class="logo-text">
+            <span class="logo-text-train">Train</span><span class="logo-text-monitor">Monitor</span>
+          </span>
+        </div>
+
+        <button id="btn-refresh" class="btn-icon" title="Aggiorna" aria-label="Aggiorna lista treni">
+          <!-- Feather icons: refresh-cw -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Direzione + Switch -->
+      <div class="route-bar">
+        <div class="route-display" id="route-display" aria-live="polite" aria-label="Direzione corrente">
+          <span class="station" id="station-from">Frosinone</span>
+          <span class="route-arrow" aria-hidden="true">→</span>
+          <span class="station" id="station-to">Roma Termini</span>
+        </div>
+
+        <button id="btn-switch" class="btn-switch" title="Inverti direzione"
+          aria-label="Inverti direzione del percorso">
+          <!-- Feather icons: repeat -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="17 1 21 5 17 9"></polyline>
+            <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+            <polyline points="7 23 3 19 7 15"></polyline>
+            <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+          </svg>
+          Inverti
+        </button>
+      </div>
+
+      <!-- Timestamp aggiornamento -->
+      <div class="update-bar">
+        <div class="live-dot" aria-hidden="true"></div>
+        <span class="update-time" id="update-time" aria-live="polite" aria-atomic="true">In caricamento...</span>
+      </div>
+
+    </header>
+
+    <!-- ================================================
+         MAIN
+         ================================================ -->
+    <main class="main" role="main">
+
+      <!-- Loading indicator -->
+      <div id="loading" class="loading-indicator hidden" role="status" aria-live="polite"
+        aria-label="Caricamento in corso">
+        <div class="spinner" aria-hidden="true"></div>
+        <span>Caricamento treni...</span>
+      </div>
+
+      <!-- Error banner -->
+      <div id="error-banner" class="error-banner hidden" role="alert" aria-atomic="true">
+        <span class="error-icon" aria-hidden="true">⚠</span>
+        <span id="error-message"></span>
+      </div>
+
+      <!-- Lista treni -->
+      <div id="train-list" class="train-list" role="list" aria-label="Lista treni disponibili"></div>
+
+      <!-- Empty state -->
+      <div id="empty-state" class="empty-state hidden" aria-live="polite">
+        <span class="empty-icon" aria-hidden="true">🚫</span>
+        <p>Nessun treno disponibile</p>
+        <p class="empty-sub">Prova ad aggiornare la pagina o verifica l'orario</p>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Entry point ES module -->
+  <script type="module" src="js/main.js"></script>
+
+</body>
+
+</html>
